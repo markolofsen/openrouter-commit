@@ -135,9 +135,15 @@ orc config provider <name> \
   --base-url <url> \
   --key <api-key> \
   --model <model> \
-  --auth-header <header>   # optional — default: Authorization
+  --auth-header <header>   # optional — default: Authorization (Bearer <key>)
   --auth-scheme <scheme>   # optional — default: Bearer (pass "" to send the key raw)
 ```
+
+> Most OpenAI-compatible endpoints just use `Authorization: Bearer <key>`, which
+> is the default — leave `--auth-header`/`--auth-scheme` out. Only set
+> `--auth-header` if a provider expects the key in a different header (e.g.
+> `--auth-header X-API-Key`, where the key is sent raw without a `Bearer`
+> prefix).
 
 > Custom providers **must** set `--model`. ORCommit only ships default models for
 > the built-in `openrouter` and `openai` providers — it can't guess a third
